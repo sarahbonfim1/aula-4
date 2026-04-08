@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Identidade Animal</title>
+</head>
+<body>
+    <h1>Gerar Crachá de pet</h1>
+    <input type="text" id="Nome" placeholder="Digite o nome do pet"><br><br>
+    <input type="text" id="Raca" placeholder="Digite a raça do pet"><br><br>
+    <input type="number" id="Peso" placeholder="peso (kg)"><br><br>
+    <input type="file" id="Foto" accept="image/*"> <br><br>
+
+    <button onclick="gerarCracha()">Gerar Crachá</button>
+    <div id="resultado"></div>
+
+
+    <script> 
+         
+      function gerarCracha() {
+    const nome = document.getElementById('Nome').value;
+    const raca = document.getElementById('Raca').value;
+    const peso = document.getElementById('Peso').value;
+    const fotoInput = document.getElementById('Foto');
+
+    if (!fotoInput.files[0]) {
+        alert("Por favor, selecione uma foto!");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+        const imagemURL = e.target.result;
+
+        document.getElementById("resultado").innerHTML = `
+            <div class="cracha">
+                <img src="${imagemURL}" alt="Foto do pet">
+                <h2>${nome}</h2>
+                <p><strong>Raça:</strong> ${raca}</p>
+                <p><strong>Peso:</strong> ${peso} kg</p>
+            </div>
+        `;
+    };
+
+    reader.readAsDataURL(fotoInput.files[0]);
+}
+</script>
+        
+        
+        
+    
+</body>
+</html>
